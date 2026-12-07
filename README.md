@@ -1,6 +1,6 @@
 # [Ansible role docker_install_fedora](#docker_install_fedora)
 
-This Ansible role installs and configures Docker Engine on Fedora hosts. It ensures any previous Docker installations and data are safely removed, sets up the official Docker repository, installs the required packages, and manages user group membership for Docker access
+This Ansible role installs and configures Docker Engine on Fedora hosts. It ensures any previous Docker installations and data are safely removed, sets up the official Docker repository, installs the required packages, and manages user group membership for Docker access.
 
 |Molecule test|Downloads|
 |------|---------|
