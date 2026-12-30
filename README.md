@@ -17,7 +17,7 @@ Requirements
 Tested versions
 ---------------
 
-Results of the Molecule tests with `ansible-core` 2.22.1 on 2026-12-30:
+Results of the Molecule tests with `ansible-core` 2.22.1:
 
 |Fedora|Result|Docker Engine|Docker Compose|
 |------|------|-------------|--------------|

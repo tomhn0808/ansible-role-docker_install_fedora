@@ -1,6 +1,8 @@
 name: Ansible Molecule
 
-on: push
+on:
+  push:
+  workflow_dispatch: # "Run workflow" button in the Actions tab
 
 jobs:
   molecule-test:
