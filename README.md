@@ -10,9 +10,26 @@ This Ansible role installs and configures Docker Engine on Fedora hosts. It ensu
 Requirements
 ------------
 
-- Target host must be running Fedora server (v41 , 42 or latest).
-- Ansible>=2.15 recommended (using python environnement).
+- Target host must be running Fedora 40 to 45 (see [Tested versions](#tested-versions)).
+- `ansible-core` >= 2.17 on the control node (using a python environment).
+- For Fedora 45 (Python 3.15) targets, use `ansible-core` >= 2.22 (`ansible` >= 15). Versions 2.19 to 2.21 crash on Python 3.15 while gathering facts, before the role runs (`module 'dataclasses' has no attribute '_is_type'`).
 
+Tested versions
+---------------
+
+Results of the Molecule tests with `ansible-core` 2.22.1 on 2026-12-30:
+
+|Fedora|Result|Docker Engine|Docker Compose|
+|------|------|-------------|--------------|
+|40|Pass|28.1.1|2.35.1|
+|41|Pass|29.3.0|5.1.0|
+|42|Pass|29.5.3|5.1.4|
+|43|Pass|29.10.2|5.8.1|
+|44|Pass|29.10.2|5.8.1|
+|45|Pass|29.10.2|5.8.1|
+|latest|Pass|29.10.2|5.8.1|
+
+The role installs the newest version available in Docker's repository for each Fedora release. Fedora 40 to 42 get older versions than Fedora 43 and later.
 
 Role Variables
 --------------

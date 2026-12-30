@@ -50,13 +50,30 @@ provisioner:
         ansible_connection: docker
 
 
+# Single list of tested versions, also used by create, verify and destroy
 platforms:
+  - name: molecule_fedora40
+    image: fedora:40
+    pre_build_image: true
+    privileged: true
   - name: molecule_fedora41
     image: fedora:41
     pre_build_image: true
     privileged: true
   - name: molecule_fedora42
     image: fedora:42
+    pre_build_image: true
+    privileged: true
+  - name: molecule_fedora43
+    image: fedora:43
+    pre_build_image: true
+    privileged: true
+  - name: molecule_fedora44
+    image: fedora:44
+    pre_build_image: true
+    privileged: true
+  - name: molecule_fedora45
+    image: fedora:45
     pre_build_image: true
     privileged: true
   - name: molecule_fedora_latest

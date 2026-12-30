@@ -2,14 +2,12 @@
 - name: Destroy
   hosts: localhost
   connection: local
-  vars:
-    container_names:
-      - molecule_fedora41
-      - molecule_fedora42
-      - molecule_fedora_latest
+  gather_facts: false
   tasks:
-    - name: Stop and remove the container
+    - name: Stop and remove the containers
       community.docker.docker_container:
-        name: "{{ item }}"
+        name: "{{ item.name }}"
         state: absent
-      loop: "{{ container_names }}"
+      loop: "{{ molecule_yml.platforms }}"
+      loop_control:
+        label: "{{ item.name }}"

@@ -4,26 +4,26 @@
 - name: Verify
   hosts: localhost
   connection: local
-  vars:
-    container_names:
-      - molecule_fedora41
-      - molecule_fedora42
-      - molecule_fedora_latest
+  gather_facts: false
   tasks:
     - name: Check if container is running
       community.docker.docker_container_info:
-        name: "{{ item }}"
-      loop: "{{ container_names }}"
+        name: "{{ item.name }}"
+      loop: "{{ molecule_yml.platforms }}"
+      loop_control:
+        label: "{{ item.name }}"
       register: container_info
 
     - name: Assert that the container is running
       ansible.builtin.assert:
         that:
-          - container_info.results[0].container.State.Running == true
-          - container_info.results[1].container.State.Running == true
-          - container_info.results[2].container.State.Running == true
+          - item.exists
+          - item.container.State.Running
         fail_msg: "Container is not running"
         success_msg: "Container is running"
+      loop: "{{ container_info.results }}"
+      loop_control:
+        label: "{{ item.item.name }}"
 
 - name: Verify inside Fedora container
   hosts: all
